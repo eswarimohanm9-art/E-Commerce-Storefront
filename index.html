@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta
+      name="description"
+      content="Zesto Store - a premium sky-blue e-commerce storefront built with React, Vite and live products from the Fake Store API."
+    />
+    <meta name="theme-color" content="#0EA5E9" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>Zesto Store | Everyday finds, brighter</title>
+    <script>
+      // Apply the saved theme before React paints to avoid a theme flash.
+      try {
+        var storedTheme = localStorage.getItem('zesto-theme-v1');
+        if (storedTheme) {
+          var parsedTheme = JSON.parse(storedTheme);
+          if (parsedTheme === 'dark' || parsedTheme === 'light') {
+            document.documentElement.dataset.theme = parsedTheme;
+          }
+        }
+      } catch (error) {
+        // Local storage may be unavailable. The default light theme is used.
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <div style="padding: 2rem; font-family: sans-serif; text-align: center">
+        Zesto Store needs JavaScript enabled to load the shop.
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
